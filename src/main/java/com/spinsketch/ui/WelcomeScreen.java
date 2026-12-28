@@ -39,7 +39,7 @@ public class WelcomeScreen {
           // Background image --- cats
       
         Image bgImage = new Image(
-                WelcomeScreen.class.getResourceAsStream("/images/cats-bg.png")
+                WelcomeScreen.class.getResourceAsStream("/images/cats-bg.jpeg")
         );
         ImageView background = new ImageView(bgImage);
         background.setPreserveRatio(false);
