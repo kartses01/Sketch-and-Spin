@@ -9,8 +9,11 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
@@ -33,6 +36,15 @@ public class WelcomeScreen {
                 80
         );
 
+          // Background image --- cats
+      
+        Image bgImage = new Image(
+                WelcomeScreen.class.getResourceAsStream("/images/cats-bg.png")
+        );
+        ImageView background = new ImageView(bgImage);
+        background.setPreserveRatio(false);
+        background.setFitWidth(1000);
+        background.setFitHeight(700);
 
         LinearGradient gradient = new LinearGradient(
                 0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
@@ -68,9 +80,11 @@ public class WelcomeScreen {
         
         startButton.setOnAction(e -> SceneManager.switchTo(SpinWheelScreen.create()));
 
-        VBox root = new VBox(50, title, startButton);
-        root.setAlignment(Pos.CENTER);
-        root.setBackground(new Background(new BackgroundFill(gradient, null, null)));
+        VBox content = new VBox(50, title, startButton);
+        content.setAlignment(Pos.CENTER);
+
+        StackPane root = new StackPane();
+        root.getChildren().addAll(background, content);
 
         return new Scene(root, 1000, 700);
     }
