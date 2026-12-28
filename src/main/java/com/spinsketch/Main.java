@@ -1,18 +1,24 @@
 package com.spinsketch;
 
+import com.spinsketch.service.SceneManager;
+import com.spinsketch.ui.WelcomeScreen;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
-/** Entry point for the Spin and Sketch JavaFX application. */
 public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+        SceneManager.setStage(stage);
+
         stage.setTitle("Spin and Sketch");
-        stage.setScene(new Scene(new StackPane(), 800, 600));
-        stage.show();
+        stage.setWidth(900);
+        stage.setHeight(650);
+
+        // Start with the Welcome screen
+        Scene welcomeScene = WelcomeScreen.create();
+        SceneManager.switchTo(welcomeScene);
     }
 
     public static void main(String[] args) {
