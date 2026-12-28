@@ -5,6 +5,7 @@ package com.spinsketch.ui;
 //making boxes and colors, shapes, texts, fonts  --- because we use external fonts "Modak" and its formatting
 
 import com.spinsketch.service.SceneManager;
+
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -39,7 +40,7 @@ public class WelcomeScreen {
           // Background image --- cats
       
         Image bgImage = new Image(
-                WelcomeScreen.class.getResourceAsStream("/images/cats-bg.jpeg")
+                WelcomeScreen.class.getResourceAsStream("/images/cats-bg.jpg")
         );
         ImageView background = new ImageView(bgImage);
         background.setPreserveRatio(false);
@@ -48,17 +49,21 @@ public class WelcomeScreen {
 
         LinearGradient gradient = new LinearGradient(
                 0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
-                new Stop(0, Color.web("#f8a6c8")),
-                new Stop(0.5, Color.web("#ffdb70")),
-                new Stop(1, Color.web("#7d72ec"))
+                new Stop(0, Color.web("#ff006a")),
+                new Stop(0.5, Color.web("#70e5ff")),
+                new Stop(1, Color.web("#2516cc"))
         );
+
+        StackPane gradientOverlay = new StackPane();
+        gradientOverlay.setBackground(new Background(new BackgroundFill(gradient, null, null)));
+        gradientOverlay.setOpacity(0.3);
         
         Text title = new Text("Welcome to\nSpin + Sketch");
         title.setFont(modak);
         title.setFill(Color.WHITE);
         title.setTextAlignment(TextAlignment.CENTER);
         title.setStroke(Color.BLACK);
-        title.setStrokeWidth(7);
+        title.setStrokeWidth(4);
         title.setEffect(new DropShadow(6, 5, 5, Color.BLACK));
 
             //line53-65 -- creates a new start button from the FX package, sets its visual attributes -- width, height, drop shadows
@@ -76,6 +81,20 @@ public class WelcomeScreen {
                 "-fx-text-fill: #111;" +
                 "-fx-effect: dropshadow(gaussian, #222, 0, 0, 0, 8);"
         );
+
+        startButton.setOnMouseEntered(e -> startButton.setStyle(
+                "-fx-background-color: #ffffff;" + 
+                "-fx-background-radius: 48;" +
+                "-fx-text-fill: #111;" +
+                "-fx-effect: dropshadow(gaussian, #222, 0, 0, 0, 12);"
+        ));
+        startButton.setOnMouseExited(e -> startButton.setStyle(
+                "-fx-background-color: white;" +
+                "-fx-background-radius: 48;" +
+                "-fx-text-fill: #111;" +
+                "-fx-effect: dropshadow(gaussian, #222, 0, 0, 0, 8);"
+        ));
+
             //line69-77 -- creates action for the button -- hover on movements and a nav to the main game
         
         startButton.setOnAction(e -> SceneManager.switchTo(SpinWheelScreen.create()));
@@ -84,7 +103,7 @@ public class WelcomeScreen {
         content.setAlignment(Pos.CENTER);
 
         StackPane root = new StackPane();
-        root.getChildren().addAll(background, content);
+        root.getChildren().addAll(background, gradientOverlay, content);
 
         return new Scene(root, 1000, 700);
     }
